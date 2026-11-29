@@ -38,6 +38,15 @@
 <link rel="canonical" href="{{ .Permalink }}"/>
 
 {{ template "partials/opengraph.html" . }}
+{{- /* blishtan: large preview card on X/LinkedIn-style unfurls (image comes from head/og-image.html) */}}
+<meta name="twitter:card" content="summary_large_image">
+{{- if not .Params.images }}
+{{- with partialCached "head/og-image.html" . .RelPermalink }}
+<meta name="twitter:image" content="{{ . }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{{- end }}
+{{- end }}
 
 {{ partialCached "head/css.html" . }}
 {{ partialCached "head/js.html" . }}

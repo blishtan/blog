@@ -1,0 +1,20 @@
+{{/* Word-wrap .text into at most .max lines of about .chars characters; adds "…" when cut. Returns a slice of lines. */}}
+{{ $lines := slice }}
+{{ $line := "" }}
+{{ $cut := false }}
+{{ range split (.text | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace) " " }}
+  {{ $try := cond (eq $line "") . (printf "%s %s" $line .) }}
+  {{ if le (len $try) $.chars }}
+    {{ $line = $try }}
+  {{ else }}
+    {{ $lines = $lines | append $line }}
+    {{ $line = . }}
+  {{ end }}
+{{ end }}
+{{ if ne $line "" }}{{ $lines = $lines | append $line }}{{ end }}
+{{ if gt (len $lines) .max }}
+  {{ $keep := first .max $lines }}
+  {{ $last := index $keep (sub .max 1) | replaceRE `[\s.,;:]*\S*$` "" }}
+  {{ $lines = (first (sub .max 1) $keep) | append (printf "%s…" $last) }}
+{{ end }}
+{{ return $lines }}

@@ -1,0 +1,57 @@
+{{/*
+  Social preview card (1200x630, dark), generated at build time and picked up by Typo's opengraph.html.
+  Base: assets/og/og-base.png (background, rule, "b" tile). Fonts: assets/og/fonts (OFL).
+  TL;BR issue -> big issue number + foreword; blog post -> title + description; anything else -> site card.
+  A page with its own `images` front matter never reaches this partial (Typo uses those first).
+*/}}
+{{ $base := resources.Get "og/og-base.png" }}
+{{ $serif := resources.Get "og/fonts/Literata-SemiBold.ttf" }}
+{{ $serifLight := resources.Get "og/fonts/Literata-Light.ttf" }}
+{{ $mono := resources.Get "og/fonts/MonaspaceArgonFrozen-Regular.ttf" }}
+{{ $monoBold := resources.Get "og/fonts/MonaspaceArgonFrozen-SemiBold.ttf" }}
+{{ $fg := "#dadada" }}{{ $muted := "#8c8c8c" }}{{ $accent := "#f0915a" }}
+{{ $tlbrSection := site.Params.homeTlbrSection | default "tlbr" }}
+{{ $isTlbr := and .IsPage (eq .Section $tlbrSection) }}
+{{ $isPost := and .IsPage (not $isTlbr) }}
+
+{{ $f := slice }}
+{{/* Footer: name next to the "b" tile, address on the right */}}
+{{ $f = $f | append (images.Text site.Title (dict "font" $serif "size" 40 "color" $fg "x" 148 "y" 506)) }}
+{{ $url := cond $isTlbr "blishtan.com/tlbr" "blishtan.com" }}
+{{ $f = $f | append (images.Text $url (dict "font" $mono "size" 24 "color" $muted "x" 1128 "y" 522 "alignx" "right")) }}
+
+{{ if $isTlbr }}
+  {{ $f = $f | append (images.Text "TL;BR · WEEKLY IOS READING" (dict "font" $monoBold "size" 22 "color" $accent "x" 72 "y" 60)) }}
+  {{ $links := len (findRE `\{\{<\s*tlbr-item\s` .RawContent) }}
+  {{ $f = $f | append (images.Text (printf "%s · %d links" (.Date | time.Format "2 Jan 2006") $links) (dict "font" $mono "size" 22 "color" $muted "x" 1128 "y" 60 "alignx" "right")) }}
+  {{ $f = $f | append (images.Text (replace .Title "TL;BR " "") (dict "font" $monoBold "size" 180 "color" $accent "x" 64 "y" 92)) }}
+  {{ with findRESubmatch `(?s)\{\{<\s*tlbr-foreword\s*>\}\}(.*?)\{\{<\s*/tlbr-foreword\s*>\}\}` .RawContent 1 }}
+    {{ $lines := partial "og/wrap.html" (dict "text" (index (index . 0) 1 | markdownify) "chars" 60 "max" 3) }}
+    {{ $f = $f | append (images.Text (delimit $lines "\n") (dict "font" $serifLight "size" 32 "color" $fg "x" 72 "y" 296 "linespacing" 8)) }}
+  {{ end }}
+{{ else if $isPost }}
+  {{ $f = $f | append (images.Text "BLOG" (dict "font" $monoBold "size" 22 "color" $muted "x" 72 "y" 60)) }}
+  {{ $f = $f | append (images.Text (.Date | time.Format "2 Jan 2006") (dict "font" $mono "size" 22 "color" $muted "x" 1128 "y" 60 "alignx" "right")) }}
+  {{ $size := cond (gt (len .Title) 40) 60 72 }}
+  {{ $chars := cond (eq $size 60) 26 21 }}
+  {{ $title := partial "og/wrap.html" (dict "text" .Title "chars" $chars "max" 3) }}
+  {{ $titleY := 130 }}
+  {{ $f = $f | append (images.Text (delimit $title "\n") (dict "font" $serif "size" $size "color" $fg "x" 72 "y" $titleY "linespacing" 8)) }}
+  {{/* Hugo advances each line by about 1.3 x size plus linespacing */}}
+  {{ $descY := add $titleY (mul (len $title) (add (int (mul $size 1.3)) 8)) 18 }}
+  {{ $room := div (sub 455 $descY) 52 }}
+  {{ with and (gt $room 0) .Description }}
+    {{ $desc := partial "og/wrap.html" (dict "text" . "chars" 58 "max" (cond (gt $room 2) 2 $room)) }}
+    {{ $f = $f | append (images.Text (delimit $desc "\n") (dict "font" $serifLight "size" 32 "color" $muted "x" 72 "y" $descY "linespacing" 10)) }}
+  {{ end }}
+{{ else }}
+  {{ $f = $f | append (images.Text site.Title (dict "font" $serif "size" 120 "color" $fg "x" 72 "y" 140)) }}
+  {{ with site.Params.homeIntroContent }}
+    {{ $lines := partial "og/wrap.html" (dict "text" . "chars" 56 "max" 2) }}
+    {{ $f = $f | append (images.Text (delimit $lines "\n") (dict "font" $serifLight "size" 36 "color" $muted "x" 72 "y" 310 "linespacing" 12)) }}
+  {{ end }}
+  {{ $f = $f | append (images.Text "Blog · TL;BR weekly iOS reading" (dict "font" $monoBold "size" 22 "color" $accent "x" 72 "y" 60)) }}
+{{ end }}
+
+{{ $img := $base | images.Filter $f }}
+{{ return $img.Permalink }}

@@ -49,6 +49,7 @@ This is a personal blog built with Hugo using the Typo theme (`themes/typo`, git
 - Home (`layouts/_default/home.html`): intro, a hero card for the newest item (TL;BR issue or blog post), then all other items newest first
 - A post's optional `cover = "/image.png"` front matter shows as the hero image when it is the newest item
 - Favicon is a Literata "b" in `static/` (favicon links carry `?v=b` to bust caches)
+- Social preview cards (dark, 1200x630) are generated at build time by `layouts/partials/head/og-image.html` from `assets/og/` (base image + OFL fonts). A page with `images = ["/x.png"]` front matter uses that image instead
 
 ## Building and Testing
 
