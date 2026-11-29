@@ -10,7 +10,7 @@ tags = [
     "provisioning",
 ]
 date = "2026-11-29"
-draft = true
+draft = false
 cover = "/sharing-your-first-ios-build.png"
 categories = [
     "Development",
@@ -28,7 +28,7 @@ You've got your first build and you want to share it with somebody, but you don'
 
 ## TestFlight
 
-TestFlight is Apple's own platform for distributing builds. You never send anyone an `.ipa` here: you upload the build to App Store Connect and Apple delivers it to your testers. You can share a build within your team through **internal testing**, or with the rest of the world through **external testing**. Both can be split further into testing groups, for example "QA", "Stakeholders" or "Dev team".
+TestFlight is Apple's own platform for distributing builds. You can share a build within your team through **internal testing**, or with the rest of the world through **external testing**. Both can be split further into testing groups, for example "QA", "Stakeholders" or "Dev team".
 
 ### Internal testing
 
