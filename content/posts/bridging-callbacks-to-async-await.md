@@ -10,6 +10,7 @@ tags = [
     "best_practices",
 ]
 date = "2026-05-28"
+cover = "/bridging-callbacks-to-async-await.png"
 categories = [
     "Development",
     "Swift",
@@ -17,6 +18,8 @@ categories = [
 [ author ]
   name = "Blishtan"
 +++
+
+![An arched bridge with an orange deck](/bridging-callbacks-to-async-await.png)
 
 New Swift projects are utilising Structured Concurrency. Long-living codebases on the other hand are full of older callback-based APIs that hand you an `Operation` and call you back with a `Result`.
 The gap between those two worlds looks trivial to close — until you think about **cancellation**.

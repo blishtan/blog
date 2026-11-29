@@ -8,12 +8,15 @@ tags = [
     "programming",
 ]
 date = "2025-11-25"
+cover = "/i-am-honest-developer.png"
 categories = [
     "Development",
 ]
 [ author ]
   name = "Blishtan"
 +++
+
+![A laptop showing a code tag next to an orange heart](/i-am-honest-developer.png)
 
 ## Honesty in Clean Code
 

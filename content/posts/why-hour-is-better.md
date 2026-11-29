@@ -10,6 +10,7 @@ tags = [
     "best_practices",
 ]
 date = "2025-11-06"
+cover = "/why-hour-is-better.png"
 categories = [
     "Development",
     "Swift",
@@ -17,6 +18,8 @@ categories = [
 [ author ]
   name = "Blishtan"
 +++
+
+![A stopwatch with an orange hand](/why-hour-is-better.png)
 
 Naming variables is said to be the hardest part of software development. Many developers don't care, many don't know how to do it. When I see a magic number in the code, I create a constant. It immediately communicates the purpose or what this number stands for.
 
