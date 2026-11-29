@@ -119,3 +119,33 @@
 
 /* Links in post text pick up the accent underline */
 article a { text-decoration-color: var(--accent); text-underline-offset: 0.18em; }
+
+/* ============================================================
+   Code blocks: the old blishtan colours (Chroma classes).
+   Light = GitHub, Dark = Everforest (no yellow). light-dark() follows the OS / Typo theme.
+   ============================================================ */
+pre, .chroma {
+  background: light-dark(#f6f8fa, #2b3339) !important;
+  color: light-dark(#24292e, #d3c6aa);
+}
+pre { border: none; }
+.chroma span[class] { font-weight: normal; font-style: normal; }
+
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .cp, .chroma .cpf, .chroma .c1, .chroma .cs { color: light-dark(#6a737d, #7a8478); font-style: italic; }
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr { color: light-dark(#cf222e, #e67e80); }
+.chroma .kt { color: light-dark(#cf222e, #7fbbb3); }
+.chroma .nc, .chroma .nn, .chroma .nb, .chroma .bp { color: light-dark(#0550ae, #7fbbb3); }
+.chroma .na { color: light-dark(#116329, #7fbbb3); }
+.chroma .no { color: light-dark(#0550ae, #d699b6); }
+.chroma .nf, .chroma .fm, .chroma .nd { color: light-dark(#8250df, #83c092); }
+.chroma .nt { color: light-dark(#116329, #e67e80); }
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se,
+.chroma .sh, .chroma .si, .chroma .sx, .chroma .s1, .chroma .ss { color: light-dark(#0a3069, #a7c080); }
+.chroma .sr { color: light-dark(#0a3069, #83c092); }
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo { color: light-dark(#0550ae, #d699b6); }
+.chroma .o, .chroma .ow { color: light-dark(#cf222e, #e69875); }
+.chroma .p { color: light-dark(#24292e, #9da9a0); }
+.chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .vm, .chroma .py,
+.chroma .n, .chroma .nx, .chroma .nl { color: light-dark(#24292e, #d3c6aa); }
+.chroma .gi { color: light-dark(#116329, #a7c080); }
+.chroma .gd { color: light-dark(#cf222e, #e67e80); }
