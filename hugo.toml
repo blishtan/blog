@@ -1,7 +1,7 @@
 baseURL = 'https://blishtan.com/'
 languageCode = 'en-us'
 title = 'blishtan'
-theme = 'hello-friend-ng'
+theme = 'typo'
 
 enableRobotsTXT = true
 enableEmoji = true
@@ -17,68 +17,46 @@ enableEmoji = true
     tabWidth = 4
 
 [params]
-  dateform        = "Jan 2, 2006"
-  dateformShort   = "Jan 2"
-  dateformNum     = "2006-01-02"
-  dateformNumTime = "2006-01-02"
-
   description = "Blishtan's personal blog"
   keywords = "blog, personal, tech"
 
-  homeSubtitle = ""
-  mainSections = ["posts"]
+  # Appearance (Typo)
+  theme = 'auto'
+  colorPalette = 'default'
+  hideHeader = false
 
-  disableReadOtherPosts = false
-  enableThemeToggle = true
-  enableSharingButtons = false
+  # Home (layouts/_default/home.html): intro, hero with the newest item, then a filterable list
+  homeIntroContent = "iOS developer writing about Swift, tooling and Apple platforms."
+  homeBlogSection = 'posts'
+  homeTlbrSection = 'tlbr'
 
-  # Custom CSS
-  customCSS = ["/css/custom.css"]
+  # Lists
+  paginationSize = 100
+  listSummaries = true
+  listDateFormat = '2 Jan 2006'
+  singleDateFormat = '2 Jan 2006'
 
-  [params.logo]
-    logoMark     = ""
-    logoText     = "blishtan"
-    logoHomeLink = "/"
-    logoCursorDisabled = true
+  showFooter = true
+  footerContent = "© 2026 blishtan · Powered by [Hugo](https://gohugo.io) & [Typo](https://github.com/tomfran/typo)"
 
-  [params.footer]
-    trademark = 2026
-    rss = false
-    copyright = false
-    author = false
+  [params.breadcrumbs]
+    enabled = true
+    showCurrentPage = true
+    home = "Home"
 
-    topText = []
-    bottomText = [
-      "Powered by <a href=\"http://gohugo.io\">Hugo</a>"
-    ]
+  [[params.menu]]
+    name = "home"
+    url = "/"
+  [[params.menu]]
+    name = "blog"
+    url = "/posts/"
+  [[params.menu]]
+    name = "tl;br"
+    url = "/tlbr/"
+  [[params.menu]]
+    name = "about"
+    url = "/about/"
 
 [taxonomies]
   tag      = "tags"
   category = "categories"
-
-[[params.social]]
-  name = "email"
-  url  = "mailto:martin@blishtan.com"
-
-[[params.social]]
-  name = "instagram"
-  url  = "https://instagram.com/leonardo.dev.vinci"
-
-[menu]
-  [[menu.main]]
-    identifier = "blog"
-    name       = "Blog"
-    url        = "posts/"
-    weight     = 1
-
-  [[menu.main]]
-    identifier = "tlbr"
-    name       = "TL;BR"
-    url        = "tlbr/"
-    weight     = 2
-
-  [[menu.main]]
-    identifier = "about"
-    name       = "About"
-    url        = "about/"
-    weight     = 3

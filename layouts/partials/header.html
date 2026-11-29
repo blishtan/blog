@@ -1,0 +1,17 @@
+{{/* blishtan: Typo header without the "/" prefix; active item matched by URL */}}
+<div class="header">
+    {{ if or (not (.Param "hideHeader")) .IsHome }}
+    <h1 class="header-title">
+        <a href="{{ site.BaseURL }}">{{ site.Title }}</a>
+    </h1>
+    <div class="header-menu">
+        {{ $here := .RelPermalink }}
+        {{ range site.Params.menu }}
+        {{ $active := or (eq .url $here) (and (ne .url "/") (hasPrefix $here .url)) }}
+        <p class="small {{ if $active }}bold{{ end }}">
+            <a href="{{ .url }}" {{ if .newTab }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ .name }}</a>
+        </p>
+        {{ end }}
+    </div>
+    {{ end }}
+</div>

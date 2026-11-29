@@ -1,0 +1,20 @@
+{{/* One compact list row (home + section lists): kind/date on the left, title + one-line description on the right */}}
+{{ $p := . }}
+{{ $dateFormat := site.Params.listDateFormat | default "2 Jan 2006" }}
+{{ $isTlbr := eq $p.Section (site.Params.homeTlbrSection | default "tlbr") }}
+{{ $forewordRE := `(?s)\{\{<\s*tlbr-foreword\s*>\}\}(.*?)\{\{<\s*/tlbr-foreword\s*>\}\}` }}
+<li data-kind="{{ if $isTlbr }}tlbr{{ else }}post{{ end }}">
+  <span class="home-meta">
+    <span class="kind{{ if $isTlbr }} kind-tlbr{{ end }}">{{ if $isTlbr }}TL;BR{{ else }}Post{{ end }}</span>
+    <span class="home-date">{{ $p.Date | time.Format $dateFormat }}</span>
+  </span>
+  <span class="home-entry">
+    {{ if $isTlbr }}
+      <a class="issue-num" href="{{ $p.RelPermalink }}">{{ replace $p.Title "TL;BR " "" }}</a>
+      {{ with findRESubmatch $forewordRE $p.RawContent 1 }}<span class="home-summary">{{ index (index . 0) 1 | markdownify | plainify | truncate 170 }}</span>{{ end }}
+    {{ else }}
+      <a class="home-title" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+      {{ with $p.Description }}<span class="home-summary">{{ . }}</span>{{ end }}
+    {{ end }}
+  </span>
+</li>

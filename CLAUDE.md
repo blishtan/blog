@@ -4,7 +4,7 @@ This file contains project-specific instructions for Claude Code when working wi
 
 ## Project Overview
 
-This is a personal blog built with Hugo using the Hello Friend NG theme.
+This is a personal blog built with Hugo using the Typo theme (`themes/typo`, git submodule). The old Hello Friend NG submodule is still in `themes/` but unused.
 
 ## Key Directories
 
@@ -12,7 +12,10 @@ This is a personal blog built with Hugo using the Hello Friend NG theme.
   - `content/posts/`: Blog posts
   - `content/about.md`: About page
 - `static/`: Static assets (images, files) served directly
-- `themes/hello-friend-ng/`: Hugo theme
+- `themes/typo/`: Hugo theme (Typo)
+- `layouts/`: Overrides of Typo templates (home, list, single, header, head) and custom shortcodes
+- `layouts/partials/entry-row.html`: Compact list row shared by home and section lists
+- `assets/css/custom.css`: Site CSS on top of Typo (accent: teal light / burnt orange dark, home, TL;BR)
 - `layouts/shortcodes/`: Custom Hugo shortcodes
 - `hugo.toml`: Hugo configuration file
 
@@ -42,9 +45,10 @@ This is a personal blog built with Hugo using the Hello Friend NG theme.
 - Omit time - use only date
 
 ### Theme Features
-- Social icons configured in `hugo.toml` under `[[params.social]]`
-- Custom shortcode `social-icon` available for inline social links
-- Theme uses SVG icons defined in `themes/hello-friend-ng/layouts/partials/svg.html`
+- Menu is `[[params.menu]]` in `hugo.toml` (no "/" prefix, rendered by `layouts/partials/header.html`)
+- Home (`layouts/_default/home.html`): intro, a hero card for the newest item (TL;BR issue or blog post), then all other items newest first
+- A post's optional `cover = "/image.png"` front matter shows as the hero image when it is the newest item
+- Favicon is a Literata "b" in `static/` (favicon links carry `?v=b` to bust caches)
 
 ## Building and Testing
 

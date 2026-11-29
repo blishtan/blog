@@ -1,0 +1,121 @@
+/* ============================================================
+   blishtan on Typo: accent, home split, TL;BR shortcodes
+   ============================================================ */
+:root {
+  --accent: light-dark(#0f766e, #f0915a); /* teal in light mode, burnt orange in dark */
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--background));
+  --rule: light-dark(rgb(229, 229, 229), rgb(50, 50, 50));
+}
+
+::selection { background: var(--accent); color: var(--background); }
+
+/* ---------- Home ---------- */
+.home-intro p { color: var(--content-secondary); max-width: 55ch; margin-bottom: 0.5rem; }
+.home-intro { margin-bottom: 2rem; }
+
+.home-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 !important;
+  font-family: var(--font-mono);
+  font-size: 0.72rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--content-secondary);
+}
+.tlbr-accent { color: var(--accent); }
+.home-date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--content-secondary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Hero */
+.hero { display: flex; flex-direction: column; gap: 0.8rem; padding: 1.5rem; border-radius: 8px; margin-bottom: 2.5rem; }
+.hero-tlbr { background: var(--accent-soft); }
+.hero-post { border: 1px solid var(--rule); }
+.hero p { margin: 0; }
+.hero-num { font-family: var(--font-mono); font-weight: 700; font-size: 2.8rem; line-height: 1; letter-spacing: -0.04em; color: var(--accent); text-decoration: none; }
+.hero-text p { margin: 0; font-size: 1.05rem; max-width: 60ch; }
+.hero-text p + p { margin-top: 0.5em; }
+.hero-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.92rem; }
+.hero-links li { margin: 0; }
+.hero-links li::before { content: "→ "; color: var(--accent); font-family: var(--font-mono); }
+.hero-cover { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 6px; }
+.hero-title { margin: 0; font-size: 1.7rem; line-height: 1.2; text-wrap: balance; }
+.hero-title a { text-decoration: none; }
+.hero-desc { color: var(--content-secondary); max-width: 60ch; }
+.hero-btns { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.2rem; }
+.btn { font-family: var(--font-mono); font-size: 0.8rem; padding: 0.45rem 0.9rem; border-radius: 5px; text-decoration: none; border: 1px solid var(--accent); color: var(--accent); }
+.btn-primary { background: var(--accent); color: var(--background); }
+.btn-ink { border-color: var(--content-primary); background: var(--content-primary); color: var(--background); }
+
+/* List */
+.home-list { list-style: none; padding: 0; margin: 0 0 3rem; }
+.home-list li {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.home-meta { display: flex; flex-direction: column; gap: 0.1rem; }
+.kind { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--content-secondary); }
+.kind-tlbr { color: var(--accent); }
+.home-entry { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.home-title { font-weight: 600; line-height: 1.35; text-decoration: none; }
+.home-title:hover { text-decoration: underline; }
+.issue-num { font-family: var(--font-mono); font-weight: 700; color: var(--accent); text-decoration: none; }
+.issue-num:hover { text-decoration: underline; }
+.home-summary { font-size: 0.9rem; color: var(--content-secondary); line-height: 1.45; }
+
+@media screen and (max-width: 640px) {
+  .home-list li { grid-template-columns: 1fr; gap: 0.25rem; }
+  .home-meta { flex-direction: row; gap: 0.6rem; align-items: baseline; }
+  .hero { padding: 1.1rem; }
+  .hero-num { font-size: 2.3rem; }
+}
+
+/* ---------- TL;BR issue pages ---------- */
+.tlbr-foreword {
+  margin: 1.5rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--accent-soft);
+  border-radius: 8px;
+}
+.tlbr-foreword__label {
+  margin: 0 0 0.4em !important;
+  font-family: var(--font-mono);
+  font-size: 0.72rem !important;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.tlbr-foreword__body p { margin: 0; }
+.tlbr-foreword__body p + p { margin-top: 0.6em; }
+
+.tlbr-item { padding: 1.3em 0; border-top: 1px solid var(--rule); }
+.tlbr-foreword + .tlbr-item { border-top: none; padding-top: 0.5em; }
+.tlbr-item__title { margin: 0 0 0.25em; font-size: 1.15em; line-height: 1.35; }
+.tlbr-item__title a { text-decoration: none; }
+.tlbr-item__title a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.tlbr-item__meta {
+  margin: 0 0 0.6em !important;
+  font-family: var(--font-mono);
+  font-size: 0.78em !important;
+  color: var(--content-secondary);
+}
+.tlbr-item__body p { margin: 0; }
+.tlbr-item__body p + p { margin-top: 0.6em; }
+
+/* Links in post text pick up the accent underline */
+article a { text-decoration-color: var(--accent); text-underline-offset: 0.18em; }

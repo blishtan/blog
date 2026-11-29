@@ -1,0 +1,48 @@
+{{ define "main" }}
+{{ .Content }}
+
+{{ $blogSection := .Site.Params.homeBlogSection | default "posts" }}
+{{ $tlbrSection := .Site.Params.homeTlbrSection | default "tlbr" }}
+{{ $all := where .Site.RegularPages "Section" "in" (slice $blogSection $tlbrSection) }}
+{{ $dateFormat := .Site.Params.listDateFormat | default "2 Jan 2006" }}
+{{ $forewordRE := `(?s)\{\{<\s*tlbr-foreword\s*>\}\}(.*?)\{\{<\s*/tlbr-foreword\s*>\}\}` }}
+
+{{/* Intro */}}
+<div class="intro home-intro">
+  {{ with .Site.Params.homeIntroContent }}<p>{{ . | markdownify }}</p>{{ end }}
+</div>
+
+{{/* Hero: the newest thing published, TL;BR issue or blog post */}}
+{{ with index $all 0 }}
+{{ if eq .Section $tlbrSection }}
+  {{ $items := findRESubmatch `\{\{<\s*tlbr-item\s+title="([^"]*)"` .RawContent }}
+  <section class="hero hero-tlbr">
+    <p class="home-label tlbr-accent"><span>Latest · TL;BR weekly</span><span class="home-date">{{ .Date | time.Format $dateFormat }} · {{ len $items }} links</span></p>
+    <a class="hero-num" href="{{ .RelPermalink }}">{{ replace .Title "TL;BR " "" }}</a>
+    {{ with findRESubmatch $forewordRE .RawContent 1 }}
+    <div class="hero-text">{{ index (index . 0) 1 | markdownify }}</div>
+    {{ end }}
+    <ul class="hero-links">
+      {{ range first 3 $items }}<li>{{ index . 1 | htmlUnescape }}</li>{{ end }}
+    </ul>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="{{ .RelPermalink }}">Read issue</a>
+    </div>
+  </section>
+{{ else }}
+  <section class="hero hero-post">
+    <p class="home-label"><span>Latest · Blog post</span><span class="home-date">{{ .Date | time.Format $dateFormat }}</span></p>
+    {{ with .Params.cover }}<img class="hero-cover" src="{{ . }}" alt="">{{ end }}
+    <h2 class="hero-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ with .Description }}<p class="hero-desc">{{ . }}</p>{{ end }}
+    <div class="hero-btns"><a class="btn btn-ink" href="{{ .RelPermalink }}">Read post</a></div>
+  </section>
+{{ end }}
+{{ end }}
+
+{{/* Everything else, newest first */}}
+<ul class="home-list">
+  {{ range after 1 $all }}{{ partial "entry-row.html" . }}{{ end }}
+</ul>
+
+{{ end }}
