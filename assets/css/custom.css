@@ -122,10 +122,10 @@ article a { text-decoration-color: var(--accent); text-underline-offset: 0.18em;
 
 /* ============================================================
    Code blocks: the old blishtan colours (Chroma classes).
-   Light = GitHub, Dark = Everforest (no yellow). light-dark() follows the OS / Typo theme.
+   Light = GitHub, Dark = Everforest (no yellow) token colours on Typo's code background. light-dark() follows the OS / Typo theme.
    ============================================================ */
 pre, .chroma {
-  background: light-dark(#f6f8fa, #2b3339) !important;
+  background: var(--code-background) !important; /* Typo's own code background */
   color: light-dark(#24292e, #d3c6aa);
 }
 pre { border: none; }
