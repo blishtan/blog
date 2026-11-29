@@ -12,6 +12,7 @@ tags = [
 date = "2026-11-29"
 draft = false
 cover = "/sharing-your-first-ios-build.png"
+images = ["/sharing-your-first-ios-build.png"]
 categories = [
     "Development",
     "iOS",
