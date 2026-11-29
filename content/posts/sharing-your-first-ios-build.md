@@ -107,10 +107,11 @@ So which way suits you and your needs? If you're still not sure, [send me an ema
 
 ## Sources
 
-- [TestFlight overview](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/), App Store Connect Help
-- [Invite internal testers](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/), App Store Connect Help
-- [Invite external testers](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/), App Store Connect Help
-- [Register a single device](https://developer.apple.com/help/account/devices/register-a-single-device/), Apple Developer Account Help
-- [Create a certificate signing request](https://developer.apple.com/help/account/certificates/create-a-certificate-signing-request/) and [Certificates overview](https://developer.apple.com/help/account/certificates/certificates-overview/), Apple Developer Account Help
-- [Create an ad hoc provisioning profile](https://developer.apple.com/help/account/provisioning-profiles/create-an-ad-hoc-provisioning-profile/), Apple Developer Account Help
-- [Distribute iOS apps to testers](https://firebase.google.com/docs/app-distribution/ios/distribute-console), Firebase App Distribution docs
+- [Apple: TestFlight overview](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/)
+- [Apple: Invite internal testers](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/)
+- [Apple: Invite external testers](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/)
+- [Apple: Register a single device](https://developer.apple.com/help/account/devices/register-a-single-device/)
+- [Apple: Certificates overview](https://developer.apple.com/help/account/certificates/certificates-overview/)
+- [Apple: Create a certificate signing request](https://developer.apple.com/help/account/certificates/create-a-certificate-signing-request/)
+- [Apple: Create an ad hoc provisioning profile](https://developer.apple.com/help/account/provisioning-profiles/create-an-ad-hoc-provisioning-profile/)
+- [Firebase: Distribute iOS apps to testers](https://firebase.google.com/docs/app-distribution/ios/distribute-console)
