@@ -48,7 +48,7 @@ This is a personal blog built with Hugo using the Typo theme (`themes/typo`, git
 - Menu is `[[params.menu]]` in `hugo.toml` (no "/" prefix, rendered by `layouts/partials/header.html`)
 - Home (`layouts/_default/home.html`): intro, a hero card for the newest item (TL;BR issue or blog post), then all other items newest first
 - A post's optional `cover = "/image.png"` front matter shows as the hero image when it is the newest item
-- Favicon is a Literata "b" in `static/` (favicon links carry `?v=b` to bust caches)
+- Favicon is one Literata "b" file, `static/favicon-b.png` (192px), linked from `layouts/partials/head.html` on every page; `static/favicon.ico` is the root fallback. Keep the unlinked `favicon-16x16.png`/`favicon-32x32.png` b copies: they shadow the theme's "t" files
 - Social preview cards (dark, 1200x630) are generated at build time by `layouts/partials/head/og-image.html` from `assets/og/` (base image + OFL fonts). A page with `images = ["/x.png"]` front matter uses that image instead
 
 ## Building and Testing

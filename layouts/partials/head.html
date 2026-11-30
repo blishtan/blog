@@ -4,14 +4,10 @@
 {{/* Head start hook */}}
 {{ partial "functions/get_hook.html" (dict "hook" "head_start" "context" .) }}
 
-{{/* blishtan: "?v=b" busts browser favicon caches (Safari kept the theme's "t") */}}
-{{ $faviconPath := (.Site.Params.faviconPath | default "" | absURL) }}
-
-<link rel="icon" type="image/ico" href="{{ urls.JoinPath $faviconPath "favicon.ico" }}?v=b">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ urls.JoinPath $faviconPath "favicon-16x16.png" }}?v=b">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ urls.JoinPath $faviconPath "favicon-32x32.png" }}?v=b">
-<link rel="icon" type="image/png" sizes="192x192" href="{{ urls.JoinPath $faviconPath "android-chrome-192x192.png" }}?v=b">
-<link rel="apple-touch-icon" sizes="180x180" href="{{ urls.JoinPath $faviconPath "apple-touch-icon.png" }}?v=b">
+{{/* blishtan: one favicon for every page. New filename (not a query string) so
+     Safari drops the theme's cached "t"; favicon.ico stays as the root fallback. */}}
+<link rel="icon" type="image/png" href="{{ "favicon-b.png" | absURL }}">
+<link rel="apple-touch-icon" href="{{ "favicon-b.png" | absURL }}">
 
 {{ with .OutputFormats.Get "rss" -}}
 {{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
