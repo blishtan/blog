@@ -39,6 +39,12 @@ enableEmoji = true
   showFooter = true
   footerContent = "© 2026 blishtan · Powered by [Hugo](https://gohugo.io) & [Typo](https://github.com/tomfran/typo)"
 
+  # Analytics (Umami Cloud, cookieless; loaded only in production builds)
+  [params.umami]
+    enable = true
+    websiteId = "1f85f1be-31b0-4a32-9618-4f2847ac8ad3"
+    jsLocation = "https://cloud.umami.is/script.js"
+
   [params.breadcrumbs]
     enabled = true
     showCurrentPage = true
