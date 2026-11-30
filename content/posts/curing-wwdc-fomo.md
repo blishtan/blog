@@ -11,6 +11,7 @@ tags = [
 ]
 date = "2026-06-29"
 draft = false
+cover = "/curing-wwdc-fomo.png"
 categories = [
     "Development",
     "Apple",
@@ -18,6 +19,8 @@ categories = [
 [ author ]
   name = "Blishtan"
 +++
+
+![An orange figure frowning, thinking of the Apple logo](/curing-wwdc-fomo.png)
 
 It's two weeks after WWDC26 and I still haven't watched the sessions. Every year, same FOMO.
 
