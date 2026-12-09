@@ -1,6 +1,6 @@
 +++
 title = "Not Everything Belongs in Markdown"
-description = "Why I moved build commands and Git rules out of my agent Markdown files and into a YAML config and a Makefile."
+description = "Why I moved iOS build commands and Git rules out of CLAUDE.md and agent Markdown files into a YAML config and a Makefile that both Claude Code and I can run."
 type = ["posts","post"]
 tags = [
     "ai",
@@ -10,9 +10,10 @@ tags = [
     "makefile",
     "yaml",
 ]
-date = "2026-12-08"
+date = "2026-12-09"
 draft = false
 cover = "/not-everything-belongs-in-markdown.png"
+images = ["/not-everything-belongs-in-markdown.png"]
 categories = [
     "Development",
 ]
@@ -20,11 +21,11 @@ categories = [
   name = "Blishtan"
 +++
 
-![Two file icons side by side: a solid orange one and a black outlined one](/not-everything-belongs-in-markdown.png)
+<img src="/not-everything-belongs-in-markdown.png" alt="Two file icons side by side: a solid orange one and a black outlined one" width="1200" height="675" style="height: auto;">
 
 With agentic development, everything ends up in Markdown. Don't get me wrong, Markdown is a perfect format and I love it. It's easy to write and easy to understand for both machines and humans. That makes it a good format for skills and documentation.
 
-I started adding scripts to my `CLAUDE.md` and other Markdown files: how to test the iOS app, how to build it, and which scheme and target to use. I started adding Git commands and defining integration branches, because in one project I push to `main`, while in another everything goes through `develop`.
+I started adding scripts to my `CLAUDE.md` and other Markdown files: how to test the iOS app, how to build it, and which scheme and target to use. I started adding Git commands and defining integration branches, because in one project I push to `main`, while in another everything goes to `develop`.
 
 This started to get out of hand. Multiple files started to diverge: one defined how to build the DEV scheme, another the PROD one. Sometimes a command used a non-existent parameter, and the agent had to figure out how the command should actually run.
 
