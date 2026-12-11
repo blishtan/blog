@@ -46,7 +46,7 @@ enableEmoji = true
     jsLocation = "https://cloud.umami.is/script.js"
 
   [params.breadcrumbs]
-    enabled = true
+    enabled = false
     showCurrentPage = true
     home = "Home"
 
