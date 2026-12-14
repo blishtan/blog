@@ -18,6 +18,8 @@
   {{ $items := findRESubmatch `\{\{<\s*tlbr-item\s+title="([^"]*)"` .RawContent }}
   <section class="hero hero-tlbr">
     <p class="home-label tlbr-accent"><span>Latest · TL;BR weekly</span><span class="home-date">{{ .Date | time.Format $dateFormat }} · {{ len $items }} links</span></p>
+    {{ $issueURL := .RelPermalink }}
+    {{ with resources.Get "tlbr/tlbr.png" }}{{ $img := (.Crop "1300x620 Center").Resize "1040x webp q85" }}<a href="{{ $issueURL }}"><img class="tlbr-banner" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="TL;BR"></a>{{ end }}
     <a class="hero-num" href="{{ .RelPermalink }}">{{ replace .Title "TL;BR " "" }}</a>
     {{ with findRESubmatch $forewordRE .RawContent 1 }}
     <div class="hero-text">{{ index (index . 0) 1 | markdownify }}</div>

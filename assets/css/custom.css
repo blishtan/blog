@@ -2,7 +2,7 @@
    blishtan on Typo: accent, home split, TL;BR shortcodes
    ============================================================ */
 :root {
-  --accent: light-dark(#0f766e, #f0915a); /* teal in light mode, burnt orange in dark */
+  --accent: light-dark(#d9480f, #f0915a); /* orange from the TL;BR logo in light mode, burnt orange in dark */
   --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--background));
   --rule: light-dark(rgb(229, 229, 229), rgb(50, 50, 50));
 }
@@ -137,7 +137,7 @@
 .tlbr-item { padding: 1.3em 0; border-top: 1px solid var(--rule); }
 .tlbr-foreword + .tlbr-item { border-top: none; padding-top: 0.5em; }
 .tlbr-item__title { margin: 0 0 0.25em; font-size: 1.15em; line-height: 1.35; }
-.tlbr-item__title a { text-decoration: none; color: light-dark(#d9480f, #f0915a); } /* orange, from the TL;BR logo; darker in light mode for contrast */
+.tlbr-item__title a { text-decoration: none; color: var(--accent); }
 .tlbr-item__title a:hover { text-decoration: underline; text-decoration-color: currentColor; }
 .tlbr-item__meta {
   margin: 0 0 0.6em !important;
