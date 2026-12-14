@@ -1,10 +1,12 @@
 +++
-date = '2026-12-11'
+date = '2026-12-14'
 draft = false
 title = 'About Me'
 +++
 
 <p class="about-lead">Hi, I'm Blishtan, an iOS engineer based in Prague. I help teams build and ship iOS apps that hold up in production: apps that talk to hardware, apps that follow Apple's newest design language, and codebases that stay pleasant to work on as they grow.</p>
+
+<section class="about-work">
 
 <p class="about-label">Apps I've worked on</p>
 
@@ -39,10 +41,10 @@ title = 'About Me'
   <li>Project analysis, estimates, and close work with design, QA and product</li>
 </ul>
 
-<p class="about-label">How I think</p>
+<div class="about-cta">
+  <p class="about-label">Let's work together</p>
+  <p>Have an iOS app that needs building, rescuing, or connecting to a device? Write to <a href="mailto:martin@blishtan.com?subject=Let's%20work%20together">martin@blishtan.com</a> with a few lines about the project. I work at <a href="https://cookielab.io">Cookielab</a>, so for bigger projects I can bring in a full team: design, backend, DevOps and QA.</p>
+  <p><a class="btn btn-primary" href="mailto:martin@blishtan.com?subject=Let's%20work%20together">Write to me</a></p>
+</div>
 
-This blog is where I write about the craft: Swift concurrency, shipping builds, working with AI tools. I also curate **TL;BR**, a weekly digest of iOS reads. Outside of work I like to move, indoors and outdoors, and to play with words and images.
-
-<p class="about-label">Let's work together</p>
-
-Have an iOS app that needs building, rescuing, or connecting to a device? Write to [martin@blishtan.com](mailto:martin@blishtan.com?subject=Let's%20work%20together) with a few lines about the project. I work at [Cookielab](https://cookielab.io), so for bigger projects I can bring in a full team: design, backend, DevOps and QA.
+</section>
