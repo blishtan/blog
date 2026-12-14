@@ -18,7 +18,8 @@
    
         {{- /* Date, Reading Time and Author */}}
         {{- /* blishtan: posts carry their own byline in the content and front-matter author is a table, so the theme's author line is dropped */}}
-        {{ if or .Date (.Param "readTime") }}
+        {{- /* blishtan: hideDate = true in front matter drops this line (About page) */}}
+        {{ if and (not .Params.hideDate) (or .Date (.Param "readTime")) }}
         <div class="single-subsummary">
           {{ with $.Param "authorAvatarPath" }}
             <img src="{{ . }}" alt="Author Avatar" />
