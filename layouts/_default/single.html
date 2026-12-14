@@ -9,6 +9,13 @@
 <div {{ if .Param "autonumber" }} class="autonumber" {{ end }}>
   <article>
     <header class="single-intro-container">
+        {{- /* blishtan: TL;BR issues get the logo banner (assets/tlbr/tlbr.png, cropped around the book) */}}
+        {{- if eq .Section (site.Params.homeTlbrSection | default "tlbr") }}
+          {{- with resources.Get "tlbr/tlbr.png" }}
+            {{- $img := (.Crop "1300x620 Center").Resize "1040x webp q85" }}
+            <img class="tlbr-banner" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="TL;BR">
+          {{- end }}
+        {{- end }}
         {{- /* Title and Summary */}}
         
         <h1 class="single-title">{{ .Title }}</h1>

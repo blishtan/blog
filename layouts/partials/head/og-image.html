@@ -1,7 +1,7 @@
 {{/*
   Social preview card (1200x630, dark), generated at build time and picked up by Typo's opengraph.html.
   Base: assets/og/og-base.png (background, rule, "b" tile). Fonts: assets/og/fonts (OFL).
-  TL;BR issue -> big issue number + foreword; blog post -> title + description; anything else -> site card.
+  TL;BR issue or /tlbr/ page -> the TL;BR logo (assets/tlbr/tlbr.png); blog post -> title + description; anything else -> site card.
   A page with its own `images` front matter never reaches this partial (Typo uses those first).
 */}}
 {{ $base := resources.Get "og/og-base.png" }}
@@ -53,5 +53,6 @@
   {{ $f = $f | append (images.Text "Blog · TL;BR weekly iOS reading" (dict "font" $monoBold "size" 22 "color" $accent "x" 72 "y" 60)) }}
 {{ end }}
 
-{{ $img := $base | images.Filter $f }}
+{{/* TL;BR issues and the /tlbr/ page use the TL;BR logo (assets/tlbr/tlbr.png) as their card instead of the generated one */}}
+{{ $img := cond (eq .Section $tlbrSection) ((resources.Get "tlbr/tlbr.png").Fill "1200x630 Center jpg q85") ($base | images.Filter $f) }}
 {{ return $img.Permalink }}

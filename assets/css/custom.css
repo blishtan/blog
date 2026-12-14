@@ -180,3 +180,6 @@ pre { border: none; }
 .chroma .n, .chroma .nx, .chroma .nl { color: light-dark(#24292e, #d3c6aa); }
 .chroma .gi { color: light-dark(#116329, #a7c080); }
 .chroma .gd { color: light-dark(#cf222e, #e67e80); }
+
+/* TL;BR issue page logo banner */
+.tlbr-banner { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 1.5rem; }
